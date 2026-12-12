@@ -15,6 +15,13 @@
 <style>
   html,body{margin:0;padding:0;background:#0d1130;min-height:100%;}
   body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
+  .tidnib-runner-foot{display:none;}
+  /* On the shortest screens the menu already fills the card, so the in-menu
+     button is hidden and the same link is shown in the footer instead. */
+  @media (max-width:340px) and (max-height:600px), (max-height:420px){
+    .tidnib-runner{display:none !important;}
+    .tidnib-runner-foot{display:inline;}
+  }
 </style>
 </head>
 <body>
