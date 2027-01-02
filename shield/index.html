@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Word Shield">
 <title>Free Online Word Shield Game – Tidnib</title>
 <meta name="description" content="Play a free online spelling game in your browser. In Tidnib Word Shield, bounce fake words, let real ones through, and protect the little man.">
-<meta name="theme-color" content="#0d1130">
+<meta name="theme-color" content="#07091a">
+<link rel="stylesheet" href="/tidnib.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1130'/%3E%3Cpath d='M32 8 14 16v14c0 12 8 20 18 24 10-4 18-12 18-24V16Z' fill='none' stroke='%239be7ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='34' r='12' fill='%23FF5E5B'/%3E%3Cpath d='M22 30c6-8 16-9 20-2' stroke='%2322D3EE' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='28' cy='34' rx='2.4' ry='2.8' fill='%23fff'/%3E%3Cellipse cx='36.5' cy='34' rx='2.4' ry='2.8' fill='%23fff'/%3E%3Ccircle cx='28.8' cy='34.4' r='1.2' fill='%230d1130'/%3E%3Ccircle cx='37.3' cy='34.4' r='1.2' fill='%230d1130'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://tidnib.com/shield/">
 <meta property="og:type" content="website">
@@ -21,54 +22,57 @@
 <meta name="twitter:title" content="Free Online Word Shield Game – Tidnib">
 <meta name="twitter:description" content="Play a free online spelling game in your browser. Bounce fake words, let real ones through, and protect the little man.">
 <style>
-  html,body{margin:0;padding:0;background:#0d1130;min-height:100%;}
-  body{min-height:100dvh;display:flex;flex-direction:column;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#c3cbe6;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box;}
-  button{-webkit-tap-highlight-color:transparent;font-family:inherit;}
-  .wrap{flex:1;display:flex;flex-direction:column;width:min(1000px,100%);margin:0 auto;min-height:0;}
+  body.tidnib-page{display:flex;flex-direction:column;}
+  button{font-family:inherit;}
+  .wrap{flex:1;display:flex;flex-direction:column;width:min(1040px,100%);margin:0 auto;min-height:0;}
   .hud{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:10px;}
-  .brand{font-weight:800;font-size:18px;letter-spacing:.2px;color:#f1f5f9;}
-  .brand span{color:#9be7ff;}
+  .brand{font-weight:800;font-size:18px;letter-spacing:.2px;color:var(--text);}
+  .brand span{color:var(--cyan);}
   .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;}
-  .stat{background:#202862;border:2px solid #38418a;border-radius:12px;padding:6px 10px 7px;min-width:64px;box-sizing:border-box;}
-  .stat b{display:block;font-size:22px;line-height:1.1;color:#f1f5f9;font-weight:800;}
-  .stat .k{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#8d97c4;font-weight:700;}
+  .stat{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:6px 10px 7px;min-width:64px;box-sizing:border-box;}
+  .stat b{display:block;font-size:22px;line-height:1.1;color:var(--text);font-weight:800;}
+  .stat .k{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);font-weight:700;}
   .stat .row{display:flex;align-items:center;gap:6px;margin-top:3px;}
-  .mult{font-size:13px;font-weight:800;color:#9be7ff;}
+  .mult{font-size:13px;font-weight:800;color:var(--cyan);}
   .pips{display:flex;gap:5px;}
   .pips i{width:14px;height:14px;border-radius:50%;border:2px solid #5560b0;background:#141a40;display:block;box-sizing:border-box;}
   .pips i.on{background:#FF5E5B;border-color:#FFB199;}
   .pips i.hot{background:#ffd43b;border-color:#fff;box-shadow:0 0 8px #ff8a65;}
-  #puffLabel{font-size:12px;font-weight:800;color:#8d97c4;}
-  #puffLabel.lean{color:#7cf5c4;}
+  #puffLabel{font-size:12px;font-weight:800;color:var(--faint);}
+  #puffLabel.lean{color:var(--mint);}
   #puffLabel.hot{color:#ff8a65;}
-  #mute{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid #38418a;background:#202862;color:#f1f5f9;font-weight:800;cursor:pointer;touch-action:manipulation;}
-  #mute:hover,#mute[aria-pressed="true"]{border-color:#9be7ff;color:#9be7ff;}
-  .stage{position:relative;flex:1 1 auto;min-height:340px;border-radius:18px;overflow:hidden;border:2px solid #38418a;box-shadow:0 16px 40px rgba(0,0,0,.35);background:#0d1130;touch-action:none;}
+  #mute{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:800;cursor:pointer;touch-action:manipulation;}
+  #mute:hover,#mute[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);}
+  .stage{position:relative;flex:1 1 auto;min-height:340px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#070b18;touch-action:none;}
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;}
-  .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,28,.58);box-sizing:border-box;}
+  .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,8,22,.55);backdrop-filter:blur(8px);box-sizing:border-box;}
   .overlay[hidden]{display:none;}
-  .card{width:min(440px,100%);background:#202862;border:2px solid #5560b0;border-radius:20px;padding:20px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.4);text-align:center;}
-  .card h1{margin:0 0 6px;font-size:30px;line-height:1.05;color:#f1f5f9;font-weight:800;letter-spacing:.2px;}
-  .card h1 em{font-style:normal;color:#9be7ff;}
-  .card p{margin:8px 0;font-size:15px;line-height:1.45;color:#c3cbe6;}
-  .card .hint{color:#9be7ff;font-weight:700;}
-  .play{appearance:none;margin-top:8px;min-height:52px;padding:12px 22px;border:0;border-radius:14px;background:#9be7ff;color:#041018;font-weight:800;font-size:20px;cursor:pointer;touch-action:manipulation;width:100%;}
-  .play:hover{background:#d7f7ff;}
-  .play:focus-visible,#mute:focus-visible,.foot a:focus-visible,.mini a:focus-visible{outline:3px solid #fff;outline-offset:2px;}
-  .bestline{margin:10px 0 0;font-size:13px;color:#8d97c4;font-weight:700;}
-  .bestline b{color:#ffd43b;}
+  .card{width:min(440px,100%);background:var(--surface-2);border:1px solid var(--line);border-radius:24px;padding:20px 20px 16px;box-shadow:var(--shadow);text-align:center;}
+  .card h1{margin:0 0 6px;font-size:30px;line-height:1.05;color:var(--text);font-weight:900;letter-spacing:.2px;}
+  .card h1 em{font-style:normal;color:var(--cyan);}
+  .card p{margin:8px 0;font-size:15px;line-height:1.45;color:var(--muted);}
+  .card .hint{color:var(--cyan);font-weight:700;}
+  .play{appearance:none;margin-top:8px;min-height:52px;padding:12px 22px;border:0;border-radius:16px;background:linear-gradient(180deg,#ff7a86,var(--coral));color:#fff;font-weight:800;font-size:20px;cursor:pointer;touch-action:manipulation;width:100%;box-shadow:0 10px 24px rgba(255,93,108,.32);}
+  .play:hover{filter:brightness(1.06);}
+  .play:focus-visible,#mute:focus-visible,.foot a:focus-visible,.mini a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .bestline{margin:10px 0 0;font-size:13px;color:var(--faint);font-weight:700;}
+  .bestline b{color:var(--gold);}
   .mini{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
-  .mini a{color:#9be7ff;font-weight:800;font-size:13px;text-decoration:none;border:2px solid #9be7ff;border-radius:12px;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box;}
-  .mini a:hover{background:rgba(155,231,255,.12);}
-  .bar{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:#9be7ff;min-height:1.3em;}
-  .foot{width:min(1000px,100%);margin:14px auto 4px;display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;font-size:13px;color:#8d97c4;}
+  .mini a{color:var(--text);font-weight:800;font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box;}
+  .mini a:hover{background:rgba(62,224,255,.12);}
+  .bar{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:var(--cyan);min-height:1.3em;}
+  .foot{width:min(1040px,100%);margin:14px auto 4px;display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;font-size:13px;color:var(--faint);}
   .foot .links{display:flex;gap:10px;flex-wrap:wrap;}
-  .foot a{color:#041018;background:#9be7ff;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.2px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:14px;border:2px solid #9be7ff;touch-action:manipulation;cursor:pointer;}
-  .foot a:hover{background:#d7f7ff;}
+  .foot a{color:var(--text);background:transparent;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.2px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);touch-action:manipulation;cursor:pointer;}
+  .foot a:hover{border-color:var(--cyan);}
   @media (max-width:640px){
     .brand{font-size:16px;}
     .stat b{font-size:18px;}
-    .card h1{font-size:26px;}
+    .card{padding:12px 12px 10px;}
+    .card h1{font-size:24px;}
+    .card p{margin:4px 0;font-size:13px;}
+    .stage{min-height:300px;}
+    .play{min-height:48px;font-size:18px;}
   }
   @media (max-height:520px){
     .stage{min-height:240px;}
@@ -77,8 +81,17 @@
   }
 </style>
 </head>
-<body data-phase="start" data-puff="0" data-lean="0" data-shield="0" data-blocked="0">
-<div class="wrap">
+<body class="tidnib-page" data-phase="start" data-puff="0" data-lean="0" data-shield="0" data-blocked="0">
+<header class="site-bar">
+  <a class="brand-lockup" href="/"><span class="brand-mark">T</span><span>Tidnib <em>Arcade</em></span></a>
+  <nav class="site-nav" aria-label="Tidnib games">
+    <a class="chip" href="/">Word Runner</a>
+    <a class="chip" href="/shield/" aria-current="page">Word Shield</a>
+    <a class="chip" href="/caterpillar/">Caterpillar</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false">Light mode</button>
+  </nav>
+</header>
+<div class="wrap shell">
   <header class="hud">
     <div class="brand">Tidnib <span>Word Shield</span></div>
     <div class="stats">
@@ -1222,7 +1235,11 @@ function paintHud() {
   document.body.dataset.words = String(words.filter(w => w.state === "fall" || w.state === "bounce").length);
   if (sig === hudTick) return;
   hudTick = sig;
-  scoreEl.textContent = String(score);
+  if (scoreEl.textContent !== String(score)) {
+    scoreEl.textContent = String(score);
+    const box = scoreEl.closest(".stat");
+    if (box && !reduce) { box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop"); }
+  }
   bestEl.textContent = String(best);
   streakEl.textContent = String(streak);
   multEl.textContent = streak > 1 ? "×" + mult : "";
@@ -1348,6 +1365,7 @@ addEventListener("resize", syncSize);
 requestAnimationFrame(loop);
 })();
 </script>
+<script src="/theme.js"></script>
 <script data-goatcounter="https://tidnib.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
